@@ -18,20 +18,25 @@ These instructions apply to the entire repository.
 
 ## PlantUML architecture contract
 
-The authoritative class diagram is:
+The authoritative overview class diagram is:
 
 `docs/architecture/menagarium-domain.puml`
 
+Package-focused diagrams are in:
+
+`docs/architecture/packages/`
+
 Whenever a task adds, removes, renames, or materially changes a production class, interface, enum, record, inheritance relationship, composition relationship, package boundary, controller dependency, or architectural extension point:
 
-1. Update the PlantUML source in the same change.
-2. Keep the diagram consistent with implemented code. Show unimplemented ideas only in notes explicitly labeled as future work.
-3. Update `docs/architecture/plantuml-review.md` if rendering or review instructions change.
-4. Keep `PlantUmlDocumentationTest` enabled and passing. Do not weaken its production-type coverage to make a change pass.
-5. Render or preview the diagram with PlantUML when available and report the result. If PlantUML is unavailable, state that syntax/rendering was not visually verified.
-6. Include a `PlantUML impact` section in the outbox response. If no diagram change was needed, state why.
+1. Update the overview diagram and the focused diagram for every affected package in the same change.
+2. Keep each package diagram detailed about its own types and show external types only when they explain a package boundary.
+3. Keep the diagram consistent with implemented code. Show unimplemented ideas only in notes explicitly labeled as future work.
+4. Update `docs/architecture/plantuml-review.md` if rendering or review instructions change.
+5. Keep `PlantUmlDocumentationTest` enabled and passing. Do not weaken its production-type coverage to make a change pass.
+6. Render or preview the changed diagrams with PlantUML when available and report the result. If PlantUML is unavailable, state that syntax/rendering was not visually verified.
+7. Include a `PlantUML impact` section in the outbox response. If no diagram change was needed, state why.
 
-The automated test proves that every production Java type is mentioned by the diagram. Human review must still confirm that arrows, multiplicities, stereotypes, packages, and notes accurately describe the design.
+The automated test proves that every production Java type is mentioned by the overview diagram. Human review must still confirm that arrows, multiplicities, stereotypes, packages, and notes accurately describe the design.
 
 ## Completion checks
 
