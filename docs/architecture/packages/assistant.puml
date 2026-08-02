@@ -1,0 +1,30 @@
+@startuml MenagariumAssistantPackage
+title Menagarium - assistant Package
+left to right direction
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+
+package "com.scottiepowell.menagarium.assistant" {
+    interface AssistantGateway {
+        + ask(question : String) : String
+    }
+}
+
+class "Future AI provider adapter" as FutureAdapter <<future work>>
+
+FutureAdapter ..|> AssistantGateway : will implement
+
+note bottom of AssistantGateway
+Phase 1 contains only this boundary.
+
+A future chatbot, RAG service, or
+LLM API adapter can implement it
+without making the domain depend
+on a specific AI provider.
+end note
+
+legend
+<|.. = interface implementation
+<<future work>> = documented, not implemented
+endlegend
+@enduml
