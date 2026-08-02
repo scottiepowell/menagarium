@@ -1,0 +1,28 @@
+@startuml MenagariumApplicationPackage
+title Menagarium - application Package
+left to right direction
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+
+package "com.scottiepowell.menagarium" {
+    class MenagariumApplication <<Spring Boot entry point>> {
+        + main(args : String[]) : void
+    }
+}
+
+package "web (external)" {
+    class ZooCatalog <<Spring component>>
+}
+
+MenagariumApplication ..> ZooCatalog : starts Spring context
+
+note bottom of MenagariumApplication
+This is the application bootstrap class.
+It starts Spring Boot; it does not
+contain zoo business rules.
+end note
+
+legend
+..> = runtime / framework dependency
+endlegend
+@enduml
