@@ -1,0 +1,186 @@
+@startuml MenagariumDomain
+title Menagarium - Domain and Web Architecture
+top to bottom direction
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+
+package "application" {
+    class MenagariumApplication <<Spring Boot entry point>>
+}
+
+package "animal" {
+    abstract class Animal {
+        - id : String
+        - name : String
+        - threatLevel : ThreatLevel
+        - ecologicalRole : EcologicalRole
+        + getId() : String
+        + getName() : String
+        + getThreatLevel() : ThreatLevel
+        + getEcologicalRole() : EcologicalRole
+        {abstract} + move() : Movement
+    }
+
+    class Elephant
+    class Tiger
+    class Fox
+    class Kangaroo
+    class Sloth
+
+    class Movement <<record>> {
+        + legCount : int
+        + pace : String
+        + motionType : MotionType
+        + description : String
+    }
+
+    enum MotionType {
+        WALK
+        PROWL
+        TROT
+        HOP
+        CLIMB
+    }
+
+    enum EcologicalRole {
+        PREDATOR
+        PREY
+        BOTH
+    }
+
+    enum ThreatLevel {
+        LOW
+        MODERATE
+        HIGH
+        EXTREME
+    }
+
+    Animal <|-- Elephant
+    Animal <|-- Tiger
+    Animal <|-- Fox
+    Animal <|-- Kangaroo
+    Animal <|-- Sloth
+    Animal --> Movement : move()
+    Movement --> MotionType
+    Animal --> EcologicalRole
+    Animal --> ThreatLevel
+}
+
+package "enclosure" {
+    abstract class Enclosure {
+        - id : String
+        - name : String
+        - animals : List<Animal>
+        - safetyPolicy : EnclosureSafetyPolicy
+        + addAnimal(animal : Animal)
+        + getAnimals() : List<Animal>
+        {abstract} + getType() : EnclosureType
+    }
+
+    class OpenEnclosure
+    class ClosedEnclosure
+    class EnclosureSafetyPolicy {
+        + validatePlacement(residents : List<Animal>, candidate : Animal)
+    }
+    class UnsafeAnimalPlacementException
+    enum EnclosureType {
+        OPEN
+        CLOSED
+    }
+
+    Enclosure <|-- OpenEnclosure
+    Enclosure <|-- ClosedEnclosure
+    Enclosure *-- "0..*" Animal : residents
+    Enclosure --> EnclosureSafetyPolicy : delegates safety
+    Enclosure --> EnclosureType
+    EnclosureSafetyPolicy ..> UnsafeAnimalPlacementException : throws
+    EnclosureSafetyPolicy ..> Animal : evaluates
+}
+
+package "people" {
+    abstract class Person {
+        - id : String
+        - name : String
+    }
+
+    class Zookeeper {
+        - responsibleFor : List<Enclosure>
+        + assign(enclosure : Enclosure)
+    }
+
+    class Visitor {
+        - visits : List<Enclosure>
+        + visit(enclosure : Enclosure)
+    }
+
+    Person <|-- Zookeeper
+    Person <|-- Visitor
+    Zookeeper --> "0..*" Enclosure : responsible for
+    Visitor --> "0..*" Enclosure : visits
+}
+
+package "zoo" {
+    class Zoo {
+        - name : String
+        - environment : ZooEnvironment
+        - enclosures : List<Enclosure>
+        + animalCount() : int
+    }
+
+    interface ZooEnvironment {
+        + displayName() : String
+        + habitatRules() : String
+    }
+
+    class EarthZooEnvironment
+
+    ZooEnvironment <|.. EarthZooEnvironment
+    Zoo *-- ZooEnvironment
+    Zoo *-- "0..*" Enclosure
+}
+
+note right of ZooEnvironment
+Future implementations:
+- FantasyZooEnvironment
+- SpaceZooEnvironment
+end note
+
+package "web" {
+    class ZooCatalog <<Spring component>> {
+        - animals : List<Animal>
+        - zoo : Zoo
+        + animals() : List<Animal>
+        + find(id : String) : Optional<Animal>
+        + zoo() : Zoo
+    }
+
+    class AnimalController <<REST controller>>
+    class ZooController <<REST controller>>
+
+    class AnimalResponse <<record>>
+    class EnclosureResponse <<record>>
+    class ZooResponse <<record>>
+
+    AnimalController --> ZooCatalog
+    ZooController --> ZooCatalog
+    ZooCatalog --> Animal
+    ZooCatalog --> Zoo
+    AnimalController ..> AnimalResponse
+    ZooController ..> ZooResponse
+    ZooResponse *-- "0..*" EnclosureResponse
+    AnimalResponse ..> Animal : maps from
+}
+
+package "assistant" {
+    interface AssistantGateway {
+        + ask(question : String) : String
+    }
+}
+
+note right of AssistantGateway
+Future adapter seam.
+No AI provider is connected in Phase 1.
+end note
+
+MenagariumApplication ..> ZooCatalog : starts Spring context
+@enduml
