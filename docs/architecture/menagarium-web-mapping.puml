@@ -1,0 +1,136 @@
+@startuml MenagariumWebMapping
+title Menagarium - Web Response Mapping
+left to right direction
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+
+actor Client
+
+package "web" {
+    class AnimalController <<REST controller>> {
+        + all() : List<AnimalResponse>
+        + one(id : String) : ResponseEntity<AnimalResponse>
+    }
+
+    class ZooController <<REST controller>> {
+        + get() : ZooResponse
+    }
+
+    class ZooCatalog <<Spring component>> {
+        + animals() : List<Animal>
+        + find(id : String) : Optional<Animal>
+        + zoo() : Zoo
+    }
+
+    class AnimalResponse <<record>> {
+        + id : String
+        + name : String
+        + threatLevel : ThreatLevel
+        + ecologicalRole : EcologicalRole
+        + movement : Movement
+        + from(animal : Animal) : AnimalResponse
+    }
+
+    class ZooResponse <<record>> {
+        + name : String
+        + environment : String
+        + enclosures : List<EnclosureResponse>
+        + animalCount : int
+    }
+
+    class EnclosureResponse <<record>> {
+        + id : String
+        + name : String
+        + type : EnclosureType
+        + animalCount : int
+    }
+}
+
+package "domain" {
+    abstract class Animal {
+        + getId() : String
+        + getName() : String
+        + getThreatLevel() : ThreatLevel
+        + getEcologicalRole() : EcologicalRole
+        + move() : Movement
+    }
+
+    class Movement <<record>>
+    class Zoo {
+        + getName() : String
+        + getEnvironment() : ZooEnvironment
+        + getEnclosures() : List<Enclosure>
+        + animalCount() : int
+    }
+
+    class Enclosure {
+        + getId() : String
+        + getName() : String
+        + getType() : EnclosureType
+        + getAnimals() : List<Animal>
+    }
+
+    interface ZooEnvironment {
+        + displayName() : String
+    }
+
+    enum ThreatLevel
+    enum EcologicalRole
+    enum EnclosureType
+}
+
+Client --> AnimalController : GET /api/animals
+GET /api/animals/{id}
+Client --> ZooController : GET /api/zoo
+
+AnimalController --> ZooCatalog : retrieves animals
+ZooController --> ZooCatalog : retrieves zoo
+ZooCatalog --> "0..*" Animal : provides
+ZooCatalog --> Zoo : provides
+
+AnimalController ..> AnimalResponse : maps each result
+AnimalResponse ..> Animal : maps from
+AnimalResponse ..> Movement : includes move() result
+ZooController ..> ZooResponse : maps result
+ZooResponse ..> Zoo : maps from
+ZooResponse *-- "0..*" EnclosureResponse
+EnclosureResponse ..> Enclosure : maps from
+Zoo --> "0..*" Enclosure
+Zoo --> ZooEnvironment
+
+note right of AnimalResponse
+<b>AnimalResponse.from(animal)</b>
+
+id             <= animal.getId()
+name           <= animal.getName()
+threatLevel    <= animal.getThreatLevel()
+ecologicalRole <= animal.getEcologicalRole()
+movement       <= animal.move()
+
+The response is a DTO:
+it exposes API data without returning
+the domain object itself.
+end note
+
+note bottom of ZooResponse
+<b>ZooController mapping</b>
+
+name        <= zoo.getName()
+environment <= zoo.getEnvironment().displayName()
+enclosures  <= one EnclosureResponse per enclosure
+animalCount <= zoo.animalCount()
+
+Each EnclosureResponse maps:
+id          <= enclosure.getId()
+name        <= enclosure.getName()
+type        <= enclosure.getType()
+animalCount <= enclosure.getAnimals().size()
+end note
+
+legend
+--> = request or association
+..> = dependency / maps from
+*-- = response owns its nested response collection
+0..* = zero to many
+endlegend
+@enduml
