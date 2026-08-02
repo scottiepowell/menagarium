@@ -1,0 +1,77 @@
+@startuml MenagariumWebPackage
+title Menagarium - web Package
+top to bottom direction
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+
+package "com.scottiepowell.menagarium.web" {
+    class AnimalController <<REST controller>> {
+        + all() : List<AnimalResponse>
+        + one(id : String) : ResponseEntity<AnimalResponse>
+    }
+    class ZooController <<REST controller>> {
+        + get() : ZooResponse
+    }
+    class ZooCatalog <<Spring component>> {
+        - animals : List<Animal>
+        - zoo : Zoo
+        + animals() : List<Animal>
+        + find(id : String) : Optional<Animal>
+        + zoo() : Zoo
+    }
+    class AnimalResponse <<record>> {
+        + id : String
+        + name : String
+        + threatLevel : ThreatLevel
+        + ecologicalRole : EcologicalRole
+        + movement : Movement
+        + from(animal : Animal) : AnimalResponse
+    }
+    class ZooResponse <<record>> {
+        + name : String
+        + environment : String
+        + enclosures : List<EnclosureResponse>
+        + animalCount : int
+    }
+    class EnclosureResponse <<record>> {
+        + id : String
+        + name : String
+        + type : EnclosureType
+        + animalCount : int
+    }
+
+    AnimalController --> ZooCatalog : retrieves animals
+    ZooController --> ZooCatalog : retrieves zoo
+    AnimalController ..> AnimalResponse : maps result
+    ZooController ..> ZooResponse : maps result
+    AnimalResponse ..> Animal : maps from
+    ZooResponse ..> Zoo : maps from
+    ZooResponse *-- "0..*" EnclosureResponse
+    EnclosureResponse ..> Enclosure : maps from
+}
+
+package "domain types (external)" {
+    abstract class Animal
+    class Movement <<record>>
+    class Zoo
+    class Enclosure
+    enum EnclosureType
+}
+
+note right of AnimalResponse
+AnimalResponse.from(animal) maps:
+- id and name
+- threat level and ecological role
+- movement from animal.move()
+
+See menagarium-web-mapping.puml
+for the field-by-field map.
+end note
+
+legend
+--> = association / controller calls catalog
+..> = dependency / maps from
+*-- = nested response ownership
+<<record>> = immutable response DTO
+endlegend
+@enduml
