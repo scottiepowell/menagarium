@@ -1,0 +1,86 @@
+@startuml MenagariumAnimalPackage
+title Menagarium - animal Package
+top to bottom direction
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+
+package "com.scottiepowell.menagarium.animal" {
+    abstract class Animal {
+        - id : String
+        - name : String
+        - threatLevel : ThreatLevel
+        - ecologicalRole : EcologicalRole
+        + getId() : String
+        + getName() : String
+        + getThreatLevel() : ThreatLevel
+        + getEcologicalRole() : EcologicalRole
+        {abstract} + move() : Movement
+    }
+
+    class Elephant {
+        + move() : Movement
+    }
+    class Tiger {
+        + move() : Movement
+    }
+    class Fox {
+        + move() : Movement
+    }
+    class Kangaroo {
+        + move() : Movement
+    }
+    class Sloth {
+        + move() : Movement
+    }
+
+    class Movement <<record>> {
+        + legCount : int
+        + pace : String
+        + motionType : MotionType
+        + description : String
+    }
+
+    enum MotionType {
+        WALK
+        PROWL
+        TROT
+        HOP
+        CLIMB
+    }
+    enum EcologicalRole {
+        PREDATOR
+        PREY
+        BOTH
+    }
+    enum ThreatLevel {
+        LOW
+        MODERATE
+        HIGH
+        EXTREME
+    }
+
+    Animal <|-- Elephant
+    Animal <|-- Tiger
+    Animal <|-- Fox
+    Animal <|-- Kangaroo
+    Animal <|-- Sloth
+    Animal --> Movement : move()
+    Animal --> ThreatLevel
+    Animal --> EcologicalRole
+    Movement --> MotionType
+}
+
+note right of Animal
+The abstract base class owns
+the shared animal state.
+
+Each concrete animal supplies its
+own Movement through move().
+end note
+
+legend
+<|-- = inheritance
+--> = association / returned type
+<<record>> = immutable data carrier
+endlegend
+@enduml
