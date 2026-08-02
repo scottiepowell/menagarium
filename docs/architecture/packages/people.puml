@@ -1,0 +1,47 @@
+@startuml MenagariumPeoplePackage
+title Menagarium - people Package
+left to right direction
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+
+package "com.scottiepowell.menagarium.people" {
+    abstract class Person {
+        - id : String
+        - name : String
+        + getId() : String
+        + getName() : String
+    }
+
+    class Zookeeper {
+        - responsibleFor : List<Enclosure>
+        + assign(enclosure : Enclosure) : void
+        + getResponsibleFor() : List<Enclosure>
+    }
+
+    class Visitor {
+        - visits : List<Enclosure>
+        + visit(enclosure : Enclosure) : void
+        + getVisits() : List<Enclosure>
+    }
+
+    Person <|-- Zookeeper
+    Person <|-- Visitor
+    Zookeeper --> "0..*" Enclosure : responsible for
+    Visitor --> "0..*" Enclosure : visits
+}
+
+package "enclosure (external)" {
+    abstract class Enclosure
+}
+
+note bottom of Person
+Person provides the identity shared
+by both kinds of zoo participant.
+end note
+
+legend
+<|-- = inheritance
+--> = navigable association
+0..* = zero to many
+endlegend
+@enduml
