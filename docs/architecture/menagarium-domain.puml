@@ -183,4 +183,26 @@ No AI provider is connected in Phase 1.
 end note
 
 MenagariumApplication ..> ZooCatalog : starts Spring context
+
+legend
+<b>Multiplicity</b>
+0..* = zero to many
+1..* = one to many
+0..1 = optional (zero or one)
+1 = exactly one
+* = many when the minimum is not stated
+
+<b>Relationship notation</b>
+--> = association (one type knows, has, or navigates to another)
+*-- = composition (strong ownership; the whole owns its parts)
+o-- = aggregation (weak ownership; parts can exist independently)
+..> = dependency (uses, maps from, converts, or throws)
+<|-- = inheritance (solid line with a hollow triangle)
+<|.. = interface realization (dashed line with a hollow triangle)
+
+<b>Stereotypes</b>
+<<record>> = immutable Java data carrier
+<<REST controller>> = Spring HTTP entry point
+<<Spring component>> = Spring-managed composition or catalog object
+endlegend
 @enduml
