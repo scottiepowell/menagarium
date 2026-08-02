@@ -1,0 +1,53 @@
+@startuml MenagariumZooPackage
+title Menagarium - zoo Package
+left to right direction
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+
+package "com.scottiepowell.menagarium.zoo" {
+    class Zoo {
+        - name : String
+        - environment : ZooEnvironment
+        - enclosures : List<Enclosure>
+        + getName() : String
+        + getEnvironment() : ZooEnvironment
+        + getEnclosures() : List<Enclosure>
+        + animalCount() : int
+    }
+
+    interface ZooEnvironment {
+        + displayName() : String
+        + habitatRules() : String
+    }
+
+    class EarthZooEnvironment {
+        + displayName() : String
+        + habitatRules() : String
+    }
+
+    ZooEnvironment <|.. EarthZooEnvironment
+    Zoo *-- ZooEnvironment : environment
+    Zoo *-- "0..*" Enclosure : enclosures
+}
+
+package "enclosure (external)" {
+    abstract class Enclosure {
+        + getAnimals() : List<Animal>
+    }
+}
+
+note right of ZooEnvironment
+Future work:
+- FantasyZooEnvironment
+- SpaceZooEnvironment
+
+These are planned implementations,
+not Phase 1 production classes.
+end note
+
+legend
+*-- = composition / Zoo owns the collection
+<|.. = interface implementation
+0..* = zero to many
+endlegend
+@enduml
