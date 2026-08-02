@@ -1,0 +1,57 @@
+@startuml MenagariumEnclosurePackage
+title Menagarium - enclosure Package
+left to right direction
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+
+package "com.scottiepowell.menagarium.enclosure" {
+    abstract class Enclosure {
+        - id : String
+        - name : String
+        - animals : List<Animal>
+        - safetyPolicy : EnclosureSafetyPolicy
+        + addAnimal(candidate : Animal) : void
+        + getAnimals() : List<Animal>
+        {abstract} + getType() : EnclosureType
+    }
+
+    class OpenEnclosure {
+        + getType() : EnclosureType
+    }
+    class ClosedEnclosure {
+        + getType() : EnclosureType
+    }
+    class EnclosureSafetyPolicy {
+        + validatePlacement(residents : List<Animal>, candidate : Animal) : void
+    }
+    class UnsafeAnimalPlacementException
+    enum EnclosureType {
+        OPEN
+        CLOSED
+    }
+
+    Enclosure <|-- OpenEnclosure
+    Enclosure <|-- ClosedEnclosure
+    Enclosure *-- "0..*" Animal : residents
+    Enclosure *-- EnclosureSafetyPolicy : owns
+    Enclosure --> EnclosureType : returns
+    EnclosureSafetyPolicy ..> Animal : evaluates
+    EnclosureSafetyPolicy ..> UnsafeAnimalPlacementException : throws
+}
+
+package "animal (external)" {
+    abstract class Animal
+}
+
+note bottom of EnclosureSafetyPolicy
+Safety rules belong in a separate
+policy object, keeping Enclosure
+focused on managing its collection.
+end note
+
+legend
+*-- = composition / strong ownership
+..> = dependency (uses or throws)
+<|-- = inheritance
+endlegend
+@enduml
