@@ -1,0 +1,1 @@
+package com.scottiepowell.menagarium.animal; public final class Kangaroo extends Animal { public Kangaroo(String id,String name){super(id,name,ThreatLevel.MODERATE,EcologicalRole.PREY);} @Override public Movement move(){return new Movement(2,"bounding",MotionType.HOP,"The kangaroo hops in long, springy bounds.");} }

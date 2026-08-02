@@ -1,0 +1,1 @@
+package com.scottiepowell.menagarium.animal; public final class Fox extends Animal { public Fox(String id,String name){super(id,name,ThreatLevel.MODERATE,EcologicalRole.BOTH);} @Override public Movement move(){return new Movement(4,"quick",MotionType.TROT,"The fox trots lightly through the grass.");} }

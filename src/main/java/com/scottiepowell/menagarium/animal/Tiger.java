@@ -1,0 +1,1 @@
+package com.scottiepowell.menagarium.animal; public final class Tiger extends Animal { public Tiger(String id,String name){super(id,name,ThreatLevel.EXTREME,EcologicalRole.PREDATOR);} @Override public Movement move(){return new Movement(4,"fast",MotionType.PROWL,"The tiger prowls silently before a fast burst.");} }

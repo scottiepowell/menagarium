@@ -1,0 +1,1 @@
+package com.scottiepowell.menagarium.animal; public final class Sloth extends Animal { public Sloth(String id,String name){super(id,name,ThreatLevel.LOW,EcologicalRole.PREY);} @Override public Movement move(){return new Movement(4,"very slow",MotionType.CLIMB,"The sloth climbs one patient branch at a time.");} }

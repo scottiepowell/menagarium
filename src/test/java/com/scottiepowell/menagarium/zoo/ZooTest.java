@@ -1,0 +1,1 @@
+package com.scottiepowell.menagarium.zoo; import static org.junit.jupiter.api.Assertions.*; import java.util.List; import org.junit.jupiter.api.Test; class ZooTest { @Test void zooComposesEarthEnvironment(){Zoo zoo=new Zoo("Test",new EarthZooEnvironment(),List.of());assertEquals("Earth",zoo.getEnvironment().displayName());} }

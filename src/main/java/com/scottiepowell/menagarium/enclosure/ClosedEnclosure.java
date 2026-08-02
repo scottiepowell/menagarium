@@ -1,0 +1,1 @@
+package com.scottiepowell.menagarium.enclosure; public final class ClosedEnclosure extends Enclosure { public ClosedEnclosure(String id,String name,EnclosureSafetyPolicy policy){super(id,name,policy);} @Override public EnclosureType getType(){return EnclosureType.CLOSED;} }

@@ -1,0 +1,1 @@
+package com.scottiepowell.menagarium.zoo; public final class EarthZooEnvironment implements ZooEnvironment { public String displayName(){return "Earth";} public String habitatRules(){return "Use real-world habitat and safety needs.";} }

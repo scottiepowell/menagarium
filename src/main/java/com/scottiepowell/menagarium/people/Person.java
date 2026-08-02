@@ -1,0 +1,1 @@
+package com.scottiepowell.menagarium.people; import java.util.Objects; public abstract class Person { private final String id,name; protected Person(String id,String name){this.id=Objects.requireNonNull(id,"id is required");this.name=Objects.requireNonNull(name,"name is required");} public String getId(){return id;} public String getName(){return name;} }

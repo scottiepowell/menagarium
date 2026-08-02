@@ -1,0 +1,1 @@
+package com.scottiepowell.menagarium.animal; public final class Elephant extends Animal { public Elephant(String id,String name){super(id,name,ThreatLevel.HIGH,EcologicalRole.PREY);} @Override public Movement move(){return new Movement(4,"steady",MotionType.WALK,"The elephant walks with calm, ground-shaking steps.");} }
